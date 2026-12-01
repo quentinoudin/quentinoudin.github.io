@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quentin Oudin — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sober team launch, the concept speaks for itself
+   IDEA: a 2026-27 livery reveal where every sponsor slot is a skill, project or job
+   PICTURE: a 2026 F1 model (CC BY, Nimaxo) turning on a lit turntable, sponsors clickable
+   COLOUR and TYPE: navy #0D1B3D, cream #EFE8D8, yellow #F2C230 accent; Barlow Condensed + Barlow
+   LAYOUT: full-bleed night hero with a hidden zone list, then paper bands: experiences, project fiches, spec sheet, driver, contact */
+:root{color-scheme:light dark;--navy:#0D1B3D;--cream:#EFE8D8;--yel:#F2C230;
+--bg:light-dark(#F4EFE4,#0A1124);--ink:light-dark(#0D1B3D,#EFE8D8);--soft:light-dark(#4A5672,#A9B2C8);
+--card:light-dark(#FFFDF8,#111B36);--line:light-dark(#D9D0BD,#24315A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,48px)}h3{font-size:24px}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;color:var(--soft);max-width:62ch;margin:12px 0 0}
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);color:var(--cream);background:linear-gradient(#060B18e6,#060B1800)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 20px "Barlow Condensed",sans-serif}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto}
+.nav li a{display:block;padding:10px 10px;text-decoration:none;font:600 15px Barlow,sans-serif;opacity:.85;white-space:nowrap}
+.nav li a:hover,.nav li a:focus-visible{opacity:1;color:var(--yel)}
+@media(max-width:760px){.nav ul{display:none}}
+/* hero */
+.hero{position:relative;background:radial-gradient(120% 80% at 50% 70%,#1A2B57 0%,#0A1328 45%,#04070F 100%);color:var(--cream);min-height:min(92vh,960px);display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto 1fr auto;padding:84px max(4vw,16px) 24px;gap:16px}
+.stage{position:absolute;inset:0;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#04070FCC,#04070F00 42%)}
+.stage canvas{display:block;width:100%;height:100%;outline:none}
+.intro{position:relative;z-index:2;grid-column:1;max-width:520px;pointer-events:none;transition:opacity .4s}
+@media(min-width:901px){.focus .intro{opacity:.12}}
+.intro h1{font-size:clamp(44px,6.4vw,84px)}
+.intro h1 span{color:var(--yel)}
+.intro p{font-size:17px;margin:12px 0 0;color:#C9CFDE;max-width:44ch}
+.lights{position:absolute;z-index:3;top:86px;left:50%;transform:translateX(-50%);display:flex;gap:10px;transition:opacity .4s}
+.lights i{width:22px;height:22px;border-radius:50%;background:#2A0B0B;border:3px solid #111;box-shadow:inset 0 2px 4px #000}
+.lights i.on{background:#FF2A1F;box-shadow:0 0 18px #ff2a1f,inset 0 -3px 6px #a00}
+.lights.out{opacity:0}
+.zones{position:relative;z-index:2;grid-column:2;grid-row:1/4;align-self:center;background:#08101FD9;border:1px solid #24315A;border-radius:14px;padding:14px;max-height:72vh;overflow:auto;backdrop-filter:blur(6px);display:none}
+.zones.open{display:block;animation:up .3s ease}
+.ztog{position:relative;z-index:3;grid-column:2;grid-row:1;justify-self:end;align-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid #3A4A78;background:#08101FD9;color:var(--cream);font:700 16px "Barlow Condensed",sans-serif;cursor:pointer}
+.ztog:hover,.ztog:focus-visible{border-color:var(--yel);outline:none}
+.zones.open~.ztog{display:none}
+.zhead{display:flex;justify-content:space-between;align-items:center}.zhead button{width:40px;height:40px;border:0;background:none;color:var(--cream);font-size:24px;cursor:pointer}
+.zones h3{font-size:20px;margin:2px 6px 8px}
+.zones .grp{font:600 13px Barlow,sans-serif;color:#8E99B5;margin:12px 6px 4px}
+.zbtn{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:40px;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:var(--cream);font:500 15px Barlow,sans-serif;text-align:left;cursor:pointer}
+.zbtn small{color:#8E99B5;font-size:13px;white-space:nowrap}
+.zbtn:hover,.zbtn:focus-visible{background:#16244A;outline:none}
+.zbtn.sel{background:var(--cream);color:var(--navy)}.zbtn.sel small{color:var(--navy)}
+.card{position:relative;z-index:3;grid-column:1;grid-row:3;max-width:440px;background:var(--cream);color:var(--navy);border-radius:14px;padding:18px 20px 16px;box-shadow:0 20px 50px #0008;display:none}
+.card.show{display:block;animation:up .35s ease}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.card .z{font:600 13px Barlow,sans-serif;color:#5A6582}
+.card h3{font-size:30px;margin:2px 0 4px}
+.card .m{font-weight:600;font-size:15px;margin:0 0 6px}
+.card p{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding:0;list-style:none}
+.tags li{font:600 13px Barlow,sans-serif;padding:3px 9px;border-radius:99px;background:var(--navy);color:var(--cream)}
+.card .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid currentColor;background:transparent;font:700 16px "Barlow Condensed",sans-serif;letter-spacing:.02em;text-decoration:none;cursor:pointer;color:inherit}
+.btn.fill{background:var(--navy);border-color:var(--navy);color:var(--cream)}
+.btn:focus-visible,.zbtn:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.close{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer;color:var(--navy)}
+.hint{position:relative;z-index:2;grid-column:1;grid-row:3;justify-self:end;align-self:end;font-size:13px;color:#8E99B5}
+.tip{position:fixed;z-index:30;pointer-events:none;background:var(--yel);color:var(--navy);font:700 14px Barlow,sans-serif;padding:4px 10px;border-radius:6px;transform:translate(14px,14px);display:none}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:#8E99B5;font-size:15px;z-index:1}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(52vh,1fr) auto auto;padding-top:76px}
+.stage{position:relative;grid-row:2;inset:auto;height:56vh;min-height:340px;margin:0 calc(-1*max(4vw,16px))}.hero::before{display:none}
+.zones{grid-column:1;grid-row:4;max-height:none;gap:6px;overflow-x:auto;padding:8px;align-items:center}.zones.open{display:flex}
+.zones .zhead,.zones .grp{display:none}.zbtn{flex:none;width:auto}.zbtn small{display:none}.ztog{grid-column:1;grid-row:4;justify-self:start}
+.card{grid-row:3;max-width:none}.hint{display:none}.lights{top:auto;bottom:calc(100% - 76px);display:none}}
+/* grid table */
+table{width:100%;border-collapse:collapse;margin-top:28px;font-size:16px}
+th{text-align:left;font:700 15px Barlow,sans-serif;color:var(--soft);padding:10px 12px;border-bottom:2px solid var(--ink)}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+td b{font-family:"Barlow Condensed",sans-serif;font-size:20px}
+tr.lk{cursor:pointer}tr.lk:hover td{background:var(--card)}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:28px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.it .k{display:flex;justify-content:space-between;gap:8px;font:600 13px Barlow,sans-serif;color:var(--soft)}
+.it h3{font-size:28px}
+.it p{margin:0}
+.it .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.it .row a{font-weight:600}
+.it .tags li{background:var(--ink);color:var(--bg)}
+.spot{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--yel);margin-right:6px}
+/* experiences */
+.xp{margin-top:28px;border-top:2px solid var(--ink)}
+.xp article{display:grid;grid-template-columns:minmax(140px,200px) minmax(0,1fr);gap:8px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.xp .d{font:700 15px Barlow,sans-serif;color:var(--soft)}
+.xp .d b{display:inline-block;margin-top:6px;font:700 13px Barlow,sans-serif;padding:2px 8px;border-radius:99px;background:var(--ink);color:var(--bg)}
+.xp h3{font-size:26px}.xp .w{font-weight:600;margin:2px 0 6px}.xp p{margin:0;max-width:70ch}
+@media(max-width:600px){.xp article{grid-template-columns:minmax(0,1fr)}}
+/* project fiches */
+.pj{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.pj .k{font:600 13px Barlow,sans-serif;color:var(--soft)}
+.pj h3{font-size:32px}.pj p{margin:0}
+.pj .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
+.pj .tags li{background:var(--ink);color:var(--bg)}
+.pj.big{grid-column:1/-1}
+.fiche{position:fixed;inset:0;z-index:40;background:#04070FCC;display:none;padding:max(3vw,12px);overflow:auto}
+.fiche.open{display:block}
+.fiche .sheet{max-width:980px;margin:0 auto;background:var(--bg);color:var(--ink);border-radius:18px;overflow:hidden}
+.fiche header{background:var(--navy);color:var(--cream);padding:28px clamp(20px,4vw,40px) 24px;position:relative}
+.fiche header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:conic-gradient(var(--cream) 25%,var(--navy) 0 50%,var(--cream) 0 75%,var(--navy) 0) 0 0/8px 8px}
+.fiche header .k{font:600 14px Barlow,sans-serif;color:var(--yel)}
+.fiche header h2{font-size:clamp(36px,5vw,56px);margin:4px 0 8px}
+.fiche header p{margin:0;max-width:64ch;color:#C9CFDE;font-size:17px}
+.fiche .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:99px;background:#ffffff1a;color:var(--cream);font-size:26px;cursor:pointer}
+.fiche .body{padding:clamp(20px,4vw,40px);display:grid;gap:26px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stats b{display:block;font:800 30px/1 "Barlow Condensed",sans-serif}.stats span{font-size:14px;color:var(--soft)}
+.fiche h4{font:800 22px "Barlow Condensed",sans-serif;margin:0 0 8px}
+.fiche ul.l{margin:0;padding-left:20px}.fiche ul.l li{margin:4px 0}
+.fiche .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+.note{font-size:14px;color:var(--soft)}
+/* spec sheet */
+.spec{margin-top:28px;border-top:2px solid var(--ink)}
+.spec div{display:grid;grid-template-columns:minmax(120px,220px) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.spec dt{font:700 20px "Barlow Condensed",sans-serif}.spec dd{margin:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:28px}
+/* contact */
+.contact{background:var(--navy);color:var(--cream);position:relative;overflow:hidden}
+.contact::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:conic-gradient(var(--cream) 25%,var(--navy) 0 50%,var(--cream) 0 75%,var(--navy) 0) 0 0/18px 18px}
+.contact h2{font-size:clamp(36px,5vw,56px)}
+.contact .mail{font:800 clamp(24px,3.6vw,40px) "Barlow Condensed",sans-serif;color:var(--yel);word-break:break-all;margin:18px 0 6px;display:block;text-decoration:none}
+.contact .row{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 30px}
+.contact p{color:#C9CFDE;max-width:60ch}
+.foot{font-size:13px;color:#8E99B5;margin-top:28px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card.show,.zones.open{animation:none}}
+@media(max-width:600px){table{font-size:14px}thead{display:none}tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}td{border:0;padding:2px 0}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#livree" aria-label="Quentin Oudin, haut de page">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="7" fill="#EFE8D8"/><text x="17" y="24" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="18" fill="#0D1B3D">QO</text><rect x="5" y="28" width="24" height="2" fill="#F2C230"/></svg>
+    Quentin Oudin
+  </a>
+  <ul>
+    <li><a href="#livree">Livrée</a></li><li><a href="#projets">Projets</a></li><li><a href="#ecurie">Expériences</a></li><li><a href="#stack">Stack</a></li><li><a href="#pilote">Pilote</a></li><li><a href="#contact">Contact</a></li>
+  </ul>
+</header>
+
+<section class="hero" id="livree" aria-label="Livrée 3D">
+  <div class="stage" id="stage"><div class="loading" id="loading">Mise en chauffe des pneus…</div></div>
+  <div class="lights" id="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="intro">
+    <h1>Quentin Oudin<br><span>Livrée 2026–27</span></h1>
+    <p>Développeur web full stack, en 2e année de Bachelor à HETIC. Sur cette monoplace, chaque emplacement de sponsor porte un projet, une expérience ou un outil.</p>
+  </div>
+  <nav class="zones" id="zones" aria-label="Emplacements de la livrée"></nav>
+  <button class="ztog" id="ztog" type="button" aria-controls="zones" aria-expanded="false">La livrée <span aria-hidden="true">▸</span></button>
+  <div class="card" id="card" role="dialog" aria-live="polite"></div>
+  <div class="hint" id="hint">Glisser pour tourner · cliquer un sponsor</div>
+</section>
+<div class="tip" id="tip"></div>
+
+<section class="band" id="projets"><div class="wrap">
+  <h2>Projets</h2>
+  <p class="lead">Ce que je construis en ce moment, du plus gros au plus petit. Chaque fiche détaille le contexte, ce que j'ai fait et la stack.</p>
+  <div class="grid" id="projs"></div>
+</div></section>
+
+<section class="band" id="ecurie"><div class="wrap">
+  <h2>Expériences</h2>
+  <p class="lead">Stages, CDD et jobs d'été, du plus récent au plus ancien.</p>
+  <div class="xp" id="exps"></div>
+</div></section>
+
+<section class="band" id="stack"><div class="wrap">
+  <h2>Fiche technique</h2>
+  <p class="lead">Ce que j'utilise réellement dans mes projets, sans rien gonfler.</p>
+  <dl class="spec">
+    <div><dt>Front-end</dt><dd>HTML, CSS, JavaScript, TypeScript, React, Next.js, Vite, Three.js, Tailwind CSS</dd></div>
+    <div><dt>Back-end et data</dt><dd>Node.js, Hono, PHP, Python, PostgreSQL, Supabase, Firebase, API REST</dd></div>
+    <div><dt>Mise en production</dt><dd>Git et GitHub, Docker, Vercel, DNS, OVH, Cloudflare</dd></div>
+    <div><dt>Automatisation</dt><dd>Make, n8n, scripts Python, LLM (Gemini, Claude)</dd></div>
+    <div><dt>Logiciels</dt><dd>GitHub, Docker, VS Code, Figma</dd></div>
+    <div><dt>Tests</dt><dd>Vitest, Playwright, CI/CD</dd></div>
+  </dl>
+</div></section>
+
+<section class="band" id="pilote"><div class="wrap">
+  <h2>Le pilote</h2>
+  <div class="two">
+    <div class="it"><div class="k"><span>Formation</span><span>2025–2028</span></div><h3>HETIC, Bachelor Développement Web</h3><p>Formation en 3 ans, orientée back-end, avec la vision transversale qu'un développeur doit avoir en 2026 : s'informer sur les métiers des personnes avec qui il va travailler et les pratiquer. En alternance : une semaine à l'école, trois semaines en entreprise.</p><p class="note">Avant : Bac Pro Systèmes numériques (RISC), mention bien, Lycée Jean Perrin.</p></div>
+    <div class="it"><div class="k"><span>Hors piste</span></div><h3>Ce que j'apporte en plus du code</h3>
+      <ul class="l" style="margin:0;padding-left:20px">
+        <li><b>Autonomie et curiosité</b> : je mène mes projets personnels seul, de l'idée à la mise en ligne, et je fais ma veille en continu.</li>
+        <li><b>Esprit produit et entrepreneur</b> : AUTO-DEX est pensé comme un vrai produit, avec ses joueurs, son parrainage et ses notifications.</li>
+        <li><b>Travail en équipe</b> : projets HETIC menés à plusieurs, comme My Azerty.</li>
+        <li><b>Rigueur et sens du détail</b> : tests automatisés, relecture et petites itérations.</li>
+      </ul>
+      <p class="note">Français langue maternelle, anglais B1. Sports mécaniques, VTT, tennis, musique.</p></div>
+  </div>
+</div></section>
+
+<footer class="band contact" id="contact"><div class="wrap">
+  <h2>Je cherche une alternance en développement</h2>
+  <p>Rythme d'une semaine à l'école et trois semaines en entreprise. Mobilité : toute la France. Je serai ravi de vous montrer le code de mes projets et mes choix techniques.</p>
+  <a class="mail" href="mailto:quentin.oudin.tech@gmail.com">quentin.oudin.tech@gmail.com</a>
+  <div class="row">
+    <button class="btn" id="copy" type="button">Copier l'adresse</button>
+    <a class="btn" href="https://www.linkedin.com/in/quentinoudin">LinkedIn</a>
+    <a class="btn" href="https://github.com/quentinoudin">GitHub</a>
+  </div>
+  <p class="foot">Quentin Oudin, 2026 · Modèle 3D « <a href="https://sketchfab.com/3d-models/f1-2026-release-car-outdatedinaccurate-b5c4f3ef041345c68b8e918190d32a9c">F1 2026 Release Car</a> » par <a href="https://sketchfab.com/Nimaxo">Nimaxo</a>, sous licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ; textures repeintes et livrée ajoutée.</p>
+</div></footer>
+
+<div class="fiche" id="fiche" role="dialog" aria-modal="true" aria-label="Fiche projet"><div class="sheet" id="sheet"></div></div>
+
+<script>
+{
+const SP=[
+ {id:'autodex',grp:'Projet phare',zone:'Pontons et aileron arrière',cat:'Projet',name:'AUTO-DEX',meta:'Projet entrepreneurial · auto-dex.fr',text:"Un Pokédex des voitures : on ouvre des boosters, on scanne les voitures croisées dans la rue et on relève des missions du jour. Application web progressive avec authentification, sécurisation de l'API et back-end Node.",tags:['React','TypeScript','PWA','Hono','PostgreSQL','Better Auth'],links:[['Voir le site','https://auto-dex.fr/'],['Instagram @monautodex','https://www.instagram.com/monautodex/']],fiche:'autodex'},
+ {id:'aac',grp:'Projets',zone:'Capot moteur, gauche',cat:'Projet',name:'Carnet AAC',meta:'Application web progressive',text:"Numérise le carnet de conduite accompagnée et automatise le relevé des trajets : un tag NFC au départ et à l'arrivée, puis la distance, la météo, le trafic et le type de route sont remplis tout seuls.",tags:['React','Vite','PWA','NFC','Supabase'],fiche:'aac'},
+ {id:'leaf',grp:'Projets',zone:'Capot moteur, droite',cat:'Projet',name:'Leaf Telemetry',meta:'Projet personnel',text:"Aider les propriétaires de Nissan Leaf, notamment sur Reddit, à envoyer les données de leur voiture et à diagnostiquer son état, celui de la batterie de traction et de la batterie 12 V.",tags:['Next.js','Supabase','OBD2','Vercel'],links:[['Voir l’app','https://leaf-tracker-six.vercel.app']],fiche:'leaf'},
+ {id:'webflow',grp:'Projets',zone:'Ponton gauche, arrière',cat:'Projet',name:'F1 FR Store',meta:'E-commerce · Webflow · en cours',text:"Boutique de t-shirts et de pulls aux couleurs des pilotes francophones de F1 : Charles Leclerc, Pierre Gasly, Esteban Ocon et Isack Hadjar.",tags:['Webflow','Webflow CMS','E-commerce'],links:[['Voir le site','https://quentinoudin.webflow.io/']],fiche:'webflow'},
+ {id:'azerty',grp:'Projets',zone:'Ponton droit, arrière',cat:'Projet',name:'My Azerty',meta:'Projet d’équipe HETIC · 4 mois',text:"Boutique Shopify de claviers mécaniques AZERTY fabriqués en France, avec référencement (recherche de mots-clés) et analytics : GA4, Google Tag Manager et Looker Studio.",tags:['Shopify','SEO','GA4','GTM','Looker Studio'],links:[['Voir la boutique','https://myazerty.myshopify.com/']],fiche:'azerty'},
+ {id:'name',grp:'Pilote',zone:'Halo et nez',cat:'Pilote',name:'Quentin Oudin',meta:'Développeur web full stack',text:"Étudiant en 2e année de Bachelor Développement Web à HETIC, je cherche une alternance au rythme d'une semaine à l'école et trois en entreprise. Mobilité : toute la France.",tags:['Full stack','Produit']},
+ {id:'motto',grp:'Pilote',zone:'Halo, face intérieure gauche',cat:'Méthode',name:"De l'idée au déploiement",meta:'Ma façon d’aborder un projet',text:"Je pars d'un besoin concret et je vais jusqu'à la mise en production : un projet n'est fini pour moi que lorsqu'il est en ligne et utilisé.",tags:['Produit','Mise en production']},
+ {id:'method',grp:'Pilote',zone:'Halo, face intérieure droite',cat:'Méthode',name:'Construire · tester · itérer',meta:'Ma méthode au quotidien',text:"Je livre une première version, je la teste avec des tests automatisés et des retours d'utilisateurs, puis je l'améliore par petites étapes.",tags:['Tests','Itérations']},
+ {id:'valtech',grp:'Aileron avant · expériences',zone:'Aileron avant, gauche',cat:'Expérience',name:'Valtech',meta:'Développeur web full stack · stage · Paris · 04–06/2024',text:"Ma première expérience en agence web et en entreprise : un site vitrine pour une chaîne de boulangeries, en JavaScript côté front-end et back-end, versionné avec Git et déployé avec GitHub Pages.",tags:['JavaScript','Git','GitHub Pages']},
+ {id:'ratp',grp:'Aileron avant · expériences',zone:'Aileron avant, droite',cat:'Expérience',name:'Groupe RATP',meta:'Architecte réseaux · stage de terminale · 11–12/2024',text:"Stage de terminale de mon Bac Pro SN RISC : schémas vectoriels de nouvelles baies réseaux, installation de nouveaux postes de travail et leur configuration.",tags:['Réseaux','Postes de travail']},
+ {id:'hetic',grp:'École',zone:'Plaques de l’aileron arrière',cat:'Formation',name:'HETIC',meta:'Bachelor Développement Web · 2025–2028 · Montreuil',text:"Formation en 3 ans orientée back-end, avec la vision transversale qu'un développeur doit avoir en 2026 : s'informer sur les métiers des personnes avec qui il va travailler et les pratiquer.",tags:['Bachelor','Alternance']},
+ {id:'nose',grp:'École',zone:'Dessus du nez',cat:'Pilote',name:'QO · nº 26',meta:'Mes initiales et mon numéro',text:"Mes initiales et mon numéro, sur le dessus du nez comme sur une vraie F1.",tags:['Identité']},
+ {id:'github',grp:'Logiciels',zone:'Plaque avant gauche',cat:'Logiciel',name:'GitHub',meta:'Code et versions',text:"GitHub héberge le code de mes projets avec tout son historique, grâce à Git. Je m'en sers pour versionner chaque changement, travailler par branches et pull requests (comme sur AUTO-DEX), montrer mon code et déployer des sites (GitHub Pages chez Valtech).",tags:['Git','Branches','Pull requests','GitHub Pages'],links:[['Mon GitHub','https://github.com/quentinoudin']]},
+ {id:'docker',grp:'Logiciels',zone:'Plaque avant droite',cat:'Logiciel',name:'Docker',meta:'Conteneurs',text:"Je l'ai déjà utilisé dans mes projets, comme AUTO-DEX, dont l'API tourne dans une image Docker sur mon NAS, ou encore Anomalie Réseaux.",tags:['Docker','AUTO-DEX','Anomalie Réseaux']},
+ {id:'ai',grp:'Logiciels',zone:'Dessus du capot moteur',cat:'Logiciel',name:'Claude · Codex',meta:'Assistants de code IA',text:"Je m'en sers au quotidien pour rédiger du code et avancer plus vite sur mes projets, tout en améliorant leur qualité. Je les utilise aussi pour automatiser ma veille d'actualité.",tags:['Claude','Codex','Veille']},
+ {id:'auto',grp:'Logiciels',zone:'Capot avant',cat:'Logiciel',name:'Make · n8n',meta:'Automatisation',text:"J'automatise mes processus avec Make et n8n dans plusieurs projets, comme Home Assistant ou LeBonCapAuto (pour le freebie).",tags:['Make','n8n','Home Assistant']},
+ {id:'perso',grp:'Easter egg',zone:'Flanc bas droit',cat:'Pilote',name:'FR · EN · VTT · tennis · musique',meta:'Langues et loisirs',text:"Français langue maternelle, anglais B1. Hors code : VTT, tennis, musique et sports mécaniques.",tags:['Langues','Loisirs']}
+];
+const XP=[
+ {d:'Été 2026',t:'CDD',w:'Équipier polyvalent',c:'McDonald’s',p:"Job d'été en restauration rapide."},
+ {d:'02–03/2023 · été 2024 · été 2025',t:'Stage puis CDD',w:'Câbleur',c:'Digelec, Le Blanc-Mesnil',p:"Un stage en février et mars 2023, puis deux CDD d'été en 2024 et 2025 dans la même entreprise."},
+ {d:'11–12/2024',t:'Stage',w:'Architecte réseaux',c:'Groupe RATP, Fontenay-sous-Bois',p:"Stage de terminale de mon Bac Pro SN RISC : schémas vectoriels de nouvelles baies réseaux, installation de nouveaux postes de travail et leur configuration."},
+ {d:'04–06/2024',t:'Stage',w:'Développeur web full stack',c:'Valtech, Paris',p:"Ma première expérience en agence web et en entreprise : un site vitrine pour une chaîne de boulangeries, en JavaScript côté front-end et back-end, versionné avec Git et déployé avec GitHub Pages."},
+ {d:'02/2021',t:'Stage d’observation',w:'Stage de 3e',c:'Valtech, Paris',p:"Une semaine pour découvrir les métiers d'une agence web : front-end, back-end, full stack, DevOps et data."}];
+const FICHES={
+ autodex:{k:'Projet entrepreneurial · en production depuis octobre 2026',t:'AUTO-DEX',s:"Le principe d'un Pokédex, appliqué aux voitures : on ouvre des boosters de cartes, on scanne les voitures croisées dans la rue pour les ajouter à sa collection et on relève des missions du jour.",
+  stats:[['1 490','voitures au catalogue'],['141','marques'],['182','commits'],['79','fichiers de tests']],
+  links:[['Voir le site','https://auto-dex.fr/'],['Instagram @monautodex','https://www.instagram.com/monautodex/']],
+  blocks:[['Le jeu',["Boosters livrés à heure fixe (8 h, 13 h et 23 h), avec une réserve de 6.","Scan d'une voiture dans la rue pour la débloquer, collection par marque et missions du jour.","Parrainage par code ou par lien, avec récompense une fois le filleul actif."]],
+   ['Le scan',["Lecture de la plaque directement dans le téléphone, par reconnaissance de texte (Tesseract.js).","Identification du véhicule à partir de la plaque, avec un cache de 30 jours où les plaques sont stockées sous forme hachée.","Si la plaque est illisible, repli sur un modèle d'IA (Gemini Flash-Lite) qui reconnaît la voiture sur la photo."]],
+   ['Authentification et sécurité',["Comptes gérés avec Better Auth : e-mail et mot de passe, lien magique, vérification de l'adresse, mot de passe oublié.","Limitation du nombre de requêtes sur l'API et masquage des e-mails et des jetons dans les journaux.","E-mails transactionnels personnalisés (confirmation, bienvenue, mot de passe, parrainage) envoyés avec Resend."]],
+   ['Architecture et mise en production',["Application web progressive installable et utilisable hors ligne, avec un service worker écrit à la main et des notifications Web Push.","API Hono et PostgreSQL (Drizzle), dans une image Docker sur un NAS derrière Cloudflare Tunnel, avec une sauvegarde de la base chaque nuit.","Site publié sur Cloudflare Pages ; tests avec Vitest et Playwright."]]],
+  stack:['React 19','TypeScript','Vite','Tailwind CSS','Zustand','Motion','Hono','PostgreSQL','Drizzle','Better Auth','Docker','Cloudflare','Vitest','Playwright']},
+ aac:{k:'Projet personnel · application web progressive',t:'Carnet AAC',s:"Numériser le carnet de conduite accompagnée et automatiser le relevé des trajets, pour passer le moins de temps possible sur l'écran en voiture.",
+  stats:[['3 000 km','objectif suivi'],['2','scans NFC par trajet'],['5','données remplies automatiquement']],
+  blocks:[['Le principe',["Un tag NFC dans la voiture ouvre l'application au départ (avec le véhicule déjà sélectionné), un second scan clôt le trajet.","Aucun suivi GPS pendant la conduite : la position n'est relevée qu'une fois au départ et une fois à l'arrivée.","À l'arrivée, une fenêtre de saisie rapide aux gros boutons : météo, trafic, manœuvres réalisées, remarques."]],
+   ['Ce qui est automatisé',["Distance routière calculée avec l'API OSRM.","Météo déduite avec OpenWeatherMap, y compris la conduite de nuit après le coucher du soleil.","Trafic estimé en comparant le temps réel au temps prévu par OSRM, avec une marge de 15 % pour un conducteur en apprentissage.","Type de route (urbain, campagne, autoroute) déduit de la vitesse moyenne.","Lieux réguliers reconnus par géorepérage (formule de Haversine), sinon nom de la ville par géocodage inverse (Nominatim)."]],
+   ['Suivi et exports',["Tableau de bord : jauge vers l'objectif de 3 000 km, répartition des kilomètres par type de route, trajets réguliers.","Historique modifiable, avec un repère sur les trajets corrigés à la main.","Rappel par notification si un trajet n'est pas clôturé au bout de 90 minutes, et export de chaque trajet vers Discord par webhook."]],
+   ['Méthode',["Application construite avec un agent de code, à partir de spécifications que j'ai rédigées étape par étape, et alignée sur un schéma de base Supabase."]]],
+  stack:['React','Vite','TypeScript','Tailwind CSS','PWA','NFC','Supabase','OSRM','OpenWeatherMap','Recharts']},
+ leaf:{k:'Projet personnel · en ligne',t:'Leaf Telemetry',s:"L'idée de départ : aider les propriétaires de Nissan Leaf, notamment les utilisateurs de Reddit, à envoyer les données de leur voiture et à diagnostiquer l'état du véhicule, de la batterie de traction et de la batterie 12 V.",
+  links:[['Voir l’app','https://leaf-tracker-six.vercel.app']],
+  blocks:[['Le fonctionnement',["Les relevés OBD2 sont lus par l'application LeafSpy Pro sur le téléphone, qui synchronise ses journaux sur Dropbox.","Les données sont stockées dans Supabase et affichées dans une interface Next.js.","Application déployée sur Vercel."]],['Méthode',["Projet commencé avec Codex et poursuivi avec Claude, en assistants de code."]]],
+  stack:['Next.js','Supabase','OBD2','Vercel']},
+ webflow:{k:'E-commerce · Webflow · en cours',t:'F1 FR Store',s:"Une boutique de vêtements aux couleurs des pilotes francophones de la grille de F1 : Charles Leclerc, Pierre Gasly, Esteban Ocon et Isack Hadjar.",
+  stats:[['4','pilotes'],['4','écuries'],['6','tailles, du XS au XXL']],
+  links:[['Voir le site','https://quentinoudin.webflow.io/']],
+  blocks:[['Le site',["Page d'accueil « Choisissez votre pilote » et une page de collection.","Une fiche produit par pilote générée depuis le CMS de Webflow : prix, choix de la taille, guide des tailles, ajout au panier, informations sur le textile et la livraison.","T-shirts pour commencer, avec des pulls en variante."]],
+   ['En cours',["Activation de Webflow Ecommerce pour vendre en ligne.","Trois visuels par produit et des boutons aux couleurs de chaque pilote."]]],
+  stack:['Webflow','Webflow CMS','Webflow Ecommerce']},
+ azerty:{k:'Projet d’équipe HETIC · 4 mois · e-commerce',t:'My Azerty',s:"Une boutique Shopify et une stratégie de référencement et de suivi complètes, pour un concept de claviers mécaniques AZERTY fabriqués en France.",
+  stats:[['4 mois','de projet'],['1','boutique Shopify'],['5','outils marketing']],
+  links:[['Voir la boutique','https://myazerty.myshopify.com/']],
+  blocks:[['Le concept',["Partir d'une frustration partagée : les claviers customisés en AZERTY, fabriqués en France, sont rares sur un marché dominé par le QWERTY.","La demande a été vérifiée par le volume de recherche avant de se lancer."]],
+   ['Ma part',["Création de la boutique Shopify : thème, structure, contenus textes et visuels, images des produits.","Fiche Google Business Profile et fiche Google Maps."]],
+   ['Référencement et analytics',["Recherche de mots-clés avec Google Trends et Search Console, appliquée aux contenus de la boutique.","Suivi des interactions de la boutique dans GA4 grâce à Google Tag Manager, pour suivre le parcours d'achat de l'arrivée à l'intention d'achat.","Tableau de bord Looker Studio alimenté par ces données."]],
+   ['Bilan',["La chaîne marketing est complète de bout en bout, mais la boutique est restée protégée par un mot de passe : pas de trafic ni de conversions réels à montrer."]]],
+  stack:['Shopify','SEO','GA4','Google Tag Manager','Looker Studio','Google Business Profile']}};
+window.SP=SP;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+// zone list (hidden until opened)
+let html='<div class="zhead"><h3>La livrée</h3><button type="button" id="zclose" aria-label="Fermer la livrée">×</button></div>',g='';
+for(const s of SP){if(s.grp!==g){g=s.grp;html+=`<div class="grp">${esc(g)}</div>`}html+=`<button class="zbtn" type="button" data-id="${s.id}">${esc(s.name)}<small>${esc(s.zone)}</small></button>`}
+$('zones').innerHTML=html;
+const openZones=o=>{$('zones').classList.toggle('open',o);$('ztog').setAttribute('aria-expanded',o)};
+$('ztog').addEventListener('click',()=>openZones(true));
+$('zclose').addEventListener('click',()=>openZones(false));
+// projects
+const tags=t=>`<ul class="tags">${t.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+$('projs').innerHTML=SP.filter(s=>s.cat==='Projet').map((s,i)=>`<article class="pj${i?'':' big'}"><div class="k">${esc(s.meta)}</div><h3>${esc(s.name)}</h3><p>${esc(s.text)}</p>${tags(s.tags)}<div class="row"><button class="btn fill" type="button" data-fiche="${s.fiche}">Voir la fiche</button>${(s.links||[]).map(l=>`<a class="btn" href="${esc(l[1])}">${esc(l[0])}</a>`).join('')}</div></article>`).join('');
+$('exps').innerHTML=XP.map(x=>`<article><div class="d">${esc(x.d)}<br><b>${esc(x.t)}</b></div><div><h3>${esc(x.c)}</h3><p class="w">${esc(x.w)}</p><p>${esc(x.p)}</p></div></article>`).join('');
+// project fiche
+function openFiche(id){const f=FICHES[id];if(!f)return;
+ $('sheet').innerHTML=`<header><button class="x" type="button" aria-label="Fermer la fiche">×</button><div class="k">${esc(f.k)}</div><h2>${esc(f.t)}</h2><p>${esc(f.s)}</p></header><div class="body">
+ ${f.stats?`<div class="stats">${f.stats.map(s=>`<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div>`:''}
+ ${f.links?`<div class="row" style="display:flex;flex-wrap:wrap;gap:8px">${f.links.map((l,i)=>`<a class="btn${i?'':' fill'}" href="${esc(l[1])}">${esc(l[0])}</a>`).join('')}</div>`:''}
+ ${f.blocks.length?`<div class="cols">${f.blocks.map(b=>`<section><h4>${esc(b[0])}</h4><ul class="l">${b[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`).join('')}</div>`:''}
+ <section><h4>Stack</h4>${tags(f.stack)}</section></div>`;
+ $('fiche').classList.add('open');document.body.style.overflow='hidden';$('sheet').querySelector('.x').focus();
+ $('sheet').querySelector('.x').addEventListener('click',closeFiche)}
+function closeFiche(){$('fiche').classList.remove('open');document.body.style.overflow=''}
+$('fiche').addEventListener('click',e=>{if(e.target.id==='fiche')closeFiche()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('fiche').classList.contains('open'))closeFiche()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fiche]');if(b)openFiche(b.dataset.fiche)});
+// livery card
+function showZone(id){const s=SP.find(x=>x.id===id);const c=$('card');
+ document.querySelectorAll('.zbtn').forEach(b=>b.classList.toggle('sel',b.dataset.id===id));
+ $('livree').classList.toggle('focus',!!s);
+ if(!s){c.classList.remove('show');return}
+ openZones(true);
+ c.innerHTML=`<button class="close" type="button" aria-label="Fermer et reprendre la rotation">×</button><div class="z">${esc(s.zone)} · ${esc(s.cat)}</div><h3>${esc(s.name)}</h3><p class="m">${esc(s.meta)}</p><p>${esc(s.text)}</p>${tags(s.tags)}<div class="row">${s.fiche?`<button class="btn fill" type="button" data-fiche="${s.fiche}">Voir la fiche</button>`:''}${(s.links||[]).map(l=>`<a class="btn" href="${esc(l[1])}">${esc(l[0])}</a>`).join('')}</div>`;
+ c.classList.remove('show');void c.offsetWidth;c.classList.add('show');
+ c.querySelector('.close').addEventListener('click',()=>{window.focusZone?window.focusZone(null):showZone(null)});
+}
+window.showZone=showZone;
+const pick=id=>{window.focusZone?window.focusZone(id):showZone(id)};
+$('zones').addEventListener('click',e=>{const b=e.target.closest('.zbtn');if(b)pick(b.dataset.id)});
+$('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('quentin.oudin.tech@gmail.com');e.target.textContent='Adresse copiée'}catch{e.target.textContent='Copie impossible, sélectionnez l’adresse'}});
+setTimeout(()=>{if(!window.__f1ok){$('loading').textContent='La vue 3D n’a pas pu se charger sur cet appareil. Les projets et le parcours restent consultables plus bas.';$('lights').style.display='none'}},45000);
+}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+{
+const stage=document.getElementById('stage'),loadingEl=document.getElementById('loading');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{await document.fonts.load('800 80px "Barlow Condensed"');await document.fonts.load('600 40px Barlow')}catch{}
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+stage.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;scene.environmentIntensity=0.55;
+scene.fog=new THREE.Fog(0x04070f,11,24);
+const camera=new THREE.PerspectiveCamera(30,1,0.1,60);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;controls.enablePan=false;controls.enableZoom=false;
+controls.minPolarAngle=0.35;controls.maxPolarAngle=1.48;controls.autoRotate=!reduce;controls.autoRotateSpeed=0.7;
+renderer.domElement.style.touchAction='pan-y';
+const ANI=renderer.capabilities.getMaxAnisotropy();
+const NAVY='#0D1B3D',CREAM='#EFE8D8',YEL='#F2C230';
+
+// ---------- the car: F1 2026 model by Nimaxo (CC BY 4.0), livery textures repainted ----------
+const loader=new GLTFLoader();
+const prog=e=>{if(e.total)loadingEl.textContent=`Mise en chauffe des pneus… ${Math.round(e.loaded/e.total*100)} %`};
+// hosted copy first (artifact asset), then the file next to the page (local or self-hosted)
+let gltf=null;for(const u of['/_blob/680dbc3c71214e2a03776d6091821183','car.glb']){try{gltf=await loader.loadAsync(u,prog);break}catch(e){}}
+if(!gltf)throw new Error('modèle introuvable');
+const wrap=new THREE.Group(),root=gltf.scene;wrap.add(root);root.updateMatrixWorld(true);
+let lightC=V(0,0,0);root.traverse(o=>{if(o.isMesh&&o.material.name==='RearLight')new THREE.Box3().setFromObject(o).getCenter(lightC)});
+let box=new THREE.Box3().setFromObject(root);const sz=box.getSize(V(0,0,0));
+if(sz.z>sz.x)wrap.rotation.y=Math.PI/2;wrap.updateMatrixWorld(true);
+if(lightC.clone().applyMatrix4(wrap.matrixWorld).x>0)wrap.rotation.y+=Math.PI;wrap.updateMatrixWorld(true);
+box=new THREE.Box3().setFromObject(wrap);wrap.scale.setScalar(5.45/box.getSize(V(0,0,0)).x);wrap.updateMatrixWorld(true);
+box=new THREE.Box3().setFromObject(wrap);const ctr=box.getCenter(V(0,0,0));wrap.position.set(-ctr.x,-box.min.y+.02,-ctr.z);
+scene.add(wrap);wrap.updateMatrixWorld(true);
+const body=[];
+wrap.traverse(o=>{if(!o.isMesh)return;o.castShadow=o.receiveShadow=true;const m=o.material;
+ if(m.name==='Livery'){m.clearcoat=.8;m.clearcoatRoughness=.08;m.envMapIntensity=1;body.push(o)}
+ if(m.name==='RearLight'){m.emissive=new THREE.Color(0xff2010);m.emissiveIntensity=1.6}});
+// helmet in the cockpit
+{const cv=document.createElement('canvas');cv.width=512;cv.height=256;const g=cv.getContext('2d');g.fillStyle=CREAM;g.fillRect(0,0,512,256);g.fillStyle=NAVY;g.fillRect(0,128,512,128);
+ for(let x=0;x<512;x+=16){g.fillStyle=(x/16)%2?NAVY:CREAM;g.fillRect(x,118,16,10);g.fillStyle=(x/16)%2?CREAM:NAVY;g.fillRect(x,108,16,10)}
+ g.fillStyle=YEL;g.fillRect(0,70,512,10);g.fillStyle='#0b0f18';g.fillRect(190,82,132,40);
+ const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;const h=new THREE.Mesh(new THREE.SphereGeometry(.12,40,28),new THREE.MeshPhysicalMaterial({map:t,roughness:.25,clearcoat:1}));h.position.set(.02,.68,0);h.castShadow=true;scene.add(h)}
+
+// ---------- livery: textures projected onto the model's own surface ----------
+const BW=(()=>{const tris=[];const v=V(0,0,0);for(const m of body){const P=m.geometry.attributes.position,I=m.geometry.index;const w=new Float32Array(P.count*3);
+ for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i).applyMatrix4(m.matrixWorld);w[i*3]=v.x;w[i*3+1]=v.y;w[i*3+2]=v.z}tris.push({w,idx:I?I.array:[...Array(P.count).keys()]})}return tris})();
+const rc=new THREE.Raycaster();
+function hitB(o,d){rc.set(o,d.clone().normalize());const h=rc.intersectObjects(body,false)[0];return h?{p:h.point.clone(),n:h.face.normal.clone().transformDirection(h.object.matrixWorld).normalize()}:null}
+function tex(wu,hu,draw,ppu=1400){const W=Math.min(2048,Math.round(wu*ppu)),H=Math.max(24,Math.round(W*hu/wu));const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');g.textBaseline='alphabetic';draw(g,W,H);g.clearRect(0,0,W,2);g.clearRect(0,H-2,W,2);g.clearRect(0,0,2,H);g.clearRect(W-2,0,2,H);const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=ANI;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;return t}
+const fit=(g,t,maxW,size,wt=800,fam='"Barlow Condensed"')=>{let s=size;do{g.font=`${wt} ${s}px ${fam}`;s-=2}while(g.measureText(t).width>maxW&&s>8);return s+2};
+const checker=(g,x,y,w,h,c1)=>{const cw=h/2;for(let i=0;i*cw<w;i++)for(let r=0;r<2;r++)if((i+r)%2){g.fillStyle=c1;g.fillRect(x+i*cw,y+r*cw,cw,cw)}};
+// a name with a small tag above and a pinstripe under, filling the decal
+const tagName=(label,name,ink,{tagBg=YEL,tagInk=NAVY,stripe=true}={})=>(g,W,H)=>{
+ const th=H*.24;g.font=`700 ${th*.74}px Barlow`;const tw=g.measureText(label).width+th*.8;g.fillStyle=tagBg;g.fillRect(0,0,tw,th);g.fillStyle=tagInk;g.fillText(label,th*.4,th*.78);
+ const s=fit(g,name,W,H*.6);g.fillStyle=ink;g.fillText(name,0,th+s*.78);
+ if(stripe){g.fillStyle=YEL;g.fillRect(0,H*.9,W,H*.06)}};
+const centered=(lines,ink)=>(g,W,H)=>{const tot=lines.reduce((a,l)=>a+l[1],0);let y=H*(1-tot)/2;g.textAlign='center';
+ for(const [t,sz,wt,col] of lines){const s=fit(g,t,W*.96,H*sz*.95,wt||800);g.fillStyle=col||ink;g.fillText(t,W/2,y+H*sz*.5+s*.36);y+=H*sz}};
+const decals=[];
+function proj(id,draw,w,h,p,xA,n,{depth=.16,view,order=3,minDot=.3,ppu}={}){const t=tex(w,h,draw,ppu);
+ const m=new THREE.MeshStandardMaterial({map:t,transparent:true,depthWrite:false,roughness:.5,metalness:0,polygonOffset:true,polygonOffsetFactor:-order,polygonOffsetUnits:-order,emissive:0xffffff,emissiveMap:id?t:null,emissiveIntensity:0});
+ n=n.clone().normalize();xA=xA.clone().normalize();const y=n.clone().cross(xA).normalize(),x=y.clone().cross(n).normalize();
+ const pos=[],uv=[],A=V(0,0,0),B=V(0,0,0),Cc=V(0,0,0),fn=V(0,0,0),e1=V(0,0,0),e2=V(0,0,0),q=V(0,0,0);
+ const L=v=>{q.copy(v).sub(p);return[q.dot(x),q.dot(y),q.dot(n)]};
+ for(const T of BW){const P=T.w,I=T.idx;for(let i=0;i<I.length;i+=3){A.fromArray(P,I[i]*3);B.fromArray(P,I[i+1]*3);Cc.fromArray(P,I[i+2]*3);
+  fn.crossVectors(e1.subVectors(B,A),e2.subVectors(Cc,A));const ar=fn.length();if(ar<1e-12)continue;fn.divideScalar(ar);if(fn.dot(n)<minDot)continue;
+  const la=L(A),lb=L(B),lc=L(Cc);if(Math.abs(la[2])>depth/2&&Math.abs(lb[2])>depth/2&&Math.abs(lc[2])>depth/2)continue;
+  const mnx=Math.min(la[0],lb[0],lc[0]),mxx=Math.max(la[0],lb[0],lc[0]),mny=Math.min(la[1],lb[1],lc[1]),mxy=Math.max(la[1],lb[1],lc[1]);
+  if(mnx>w/2||mxx<-w/2||mny>h/2||mxy<-h/2)continue;
+  for(const [v,l] of[[A,la],[B,lb],[Cc,lc]]){const o=v.clone().addScaledVector(fn,.0015);pos.push(o.x,o.y,o.z);uv.push(l[0]/w+.5,l[1]/h+.5)}}}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.computeVertexNormals();
+ const o=new THREE.Mesh(g,m);o.renderOrder=order;o.userData={id,w,h,wc:p.clone(),wn:n.clone(),view};scene.add(o);if(id)decals.push(o);return o}
+// along a side of the car (sd=+1 right / -1 left), between two points; text reads correctly from that side
+function sideProj(id,draw,sd,xa,ya,xb,yb,h,opt={}){const from=opt.from??3;const Hs=[[xa,ya],[xb,yb],[(xa+xb)/2,(ya+yb)/2]].map(([x,y])=>hitB(V(x,y,sd*from),V(0,0,-sd)));if(Hs.some(q=>!q))return console.warn('miss',id);
+ const [A,B,M]=Hs,d=B.p.clone().sub(A.p),len=d.length(),xA=(sd>0?d:d.clone().negate()).normalize();const n=opt.flat?V(0,0,sd):M.n.clone();n.sub(xA.clone().multiplyScalar(n.dot(xA))).normalize();
+ return proj(id,draw,opt.w??len,h,opt.flat?V(M.p.x,M.p.y,M.p.z):M.p,xA,n,opt)}
+// seen from above, reading along xA
+function topProj(id,draw,a,b,w,opt={}){const Hs=[a,b,[(a[0]+b[0])/2,(a[1]+b[1])/2]].map(([x,z])=>hitB(V(x,3,z),V(0,-1,0)));if(Hs.some(q=>!q))return console.warn('miss',id);
+ const [A,B,M]=Hs;const xA=(opt.rev?A.p.clone().sub(B.p):B.p.clone().sub(A.p));const len=xA.length();xA.normalize();const n=M.n.clone();n.sub(xA.clone().multiplyScalar(n.dot(xA))).normalize();
+ return proj(id,draw,len*(opt.k??1),w,M.p,xA,n,opt)}
+
+// livery base: cream sidepod panels with a swooping top edge and a yellow pinstripe
+for(const sd of[1,-1]){const x0=-1.4,x1=.5,y0=.18,y1=.7,W=x1-x0,H=y1-y0;
+ proj(null,(g,Wp,Hp)=>{const X=x=>(sd>0?(x-x0):(x1-x))/W*Wp,Y=y=>(y1-y)/H*Hp;
+  const top=[[.5,.64],[.2,.66],[-.2,.63],[-.6,.57],[-1.0,.47],[-1.4,.37]];
+  g.beginPath();g.moveTo(X(top[0][0]),Y(top[0][1]));for(const [x,y] of top.slice(1))g.lineTo(X(x),Y(y));g.lineTo(X(-1.4),Y(.18));g.lineTo(X(.5),Y(.18));g.closePath();g.fillStyle=CREAM;g.fill();
+  g.beginPath();g.moveTo(X(top[0][0]),Y(top[0][1]+.004));for(const [x,y] of top.slice(1))g.lineTo(X(x),Y(y+.004));g.lineWidth=Hp*.022;g.strokeStyle=YEL;g.stroke()},
+  W,H,V((x0+x1)/2,(y0+y1)/2,sd*.5),V(sd,0,0),V(0,0,sd),{depth:1.0,order:1,minDot:.25,ppu:700})}
+
+// title project: both sidepods + rear wing
+const bigName=(name,ink)=>(g,W,H)=>{const s=fit(g,name,W,H*.82);g.fillStyle=ink;g.fillText(name,0,H*.04+s*.78);g.fillStyle=YEL;g.fillRect(0,H*.88,W,H*.07)};
+for(const sd of[1,-1])sideProj('autodex',bigName('AUTO-DEX',NAVY),sd,-.86,.46,.18,.52,.19,{depth:.5});
+{const M=hitB(V(-5,.85,0),V(1,0,0));if(M){const n=M.n.clone();n.y=Math.min(n.y,.3);n.normalize();proj('autodex',centered([['AUTO-DEX',.9,800,CREAM]],CREAM),.95,.1,M.p,V(0,0,1),n,{depth:.2,view:V(-1,.35,0)})}}
+// rear of the sidepods: smaller projects
+sideProj('webflow',tagName('WEBFLOW','F1 FR STORE',NAVY,{stripe:false}),-1,-1.42,.36,-1.0,.39,.085,{depth:.4});
+sideProj('azerty',tagName('PROJET HETIC','MY AZERTY',NAVY,{stripe:false}),1,-1.42,.36,-1.0,.39,.085,{depth:.4});
+// engine cover flanks: second and third projects
+sideProj('aac',tagName('PROJET','CARNET AAC',CREAM),-1,-1.18,.8,-.42,.84,.11,{depth:.25,from:1.2});
+sideProj('leaf',tagName('PROJET','LEAF TELEMETRY',CREAM),1,-1.18,.8,-.42,.84,.11,{depth:.25,from:1.2});
+// halo: flag + name on top of each side bar (read from that side), message on the inner face
+const flagName=(g,W,H)=>{const fw=H*1.4;['#1F3C99','#F4F1EA','#D7263D'].forEach((c,i)=>{g.fillStyle=c;g.fillRect(i*fw/3,H*.12,fw/3,H*.76)});const s=fit(g,'QUENTIN OUDIN',W-fw-H*.4,H*.86);g.fillStyle=CREAM;g.fillText('QUENTIN OUDIN',fw+H*.35,H*.5+s*.36)};
+for(const sd of[1,-1]){const zs=[];for(const x of[-.22,.25]){let best=null;for(let z=.2;z<=.36;z+=.01){const h=hitB(V(x,3,sd*z),V(0,-1,0));if(h&&h.p.y>.85&&(!best||h.p.y>best.p.y))best=h}zs.push(best)}
+ if(zs[0]&&zs[1]){const a=zs[0].p,b=zs[1].p;const xA=(sd>0?b.clone().sub(a):a.clone().sub(b));const len=xA.length();xA.normalize();const mid=a.clone().add(b).multiplyScalar(.5);const n=V(0,1,0);n.sub(xA.clone().multiplyScalar(n.dot(xA))).normalize();
+  proj('name',flagName,len*.98,.055,mid,xA,n,{depth:.08,view:V(.25,1,sd*.9)})}}
+for(const sd of[1,-1]){const pts=[];for(const [x,y] of[[-.1,.887],[.26,.962]]){const h=hitB(V(x,y,0),V(0,0,sd));if(h)pts.push(h)}
+ if(pts.length===2){const a=pts[0].p,b=pts[1].p;const xA=(sd>0?a.clone().sub(b):b.clone().sub(a));const len=xA.length();xA.normalize();const n=V(0,0,-sd);
+  proj(sd>0?'motto':'method',centered([[sd>0?"DE L'IDÉE AU DÉPLOIEMENT":'CONSTRUIRE · TESTER · ITÉRER',.9,800,sd>0?YEL:CREAM]],CREAM),len,.026,a.clone().add(b).multiplyScalar(.5),xA,n,{depth:.05,view:V(.1,.7,-sd)})}}
+// rear wing endplates: school
+for(const sd of[1,-1])sideProj('hetic',centered([['HETIC',.62,800,CREAM],['BACHELOR DÉV WEB',.3,700,YEL]],CREAM),sd,-2.66,.7,-2.4,.7,.13,{depth:.12,from:1.5,flat:true});
+// front wing main plane: internships, read from the front
+for(const [id,txt,sd] of[['valtech','VALTECH',-1],['ratp','GROUPE RATP',1]])topProj(id,centered([[txt,.85,800,CREAM]],CREAM),[2.6,sd*.5],[2.6,sd*.14],.08,{rev:sd<0,depth:.06,view:V(1,.9,sd*.3)});
+// software
+sideProj('github',centered([['GITHUB',.8,800,CREAM]],CREAM),-1,2.18,.27,2.36,.27,.06,{depth:.3,from:1.2,flat:true});
+sideProj('docker',centered([['DOCKER',.8,800,CREAM]],CREAM),1,2.18,.27,2.36,.27,.06,{depth:.3,from:1.2,flat:true});
+topProj('ai',centered([['CLAUDE · CODEX',.9,800,YEL]],YEL),[-1.0,0],[-1.5,0],.08,{depth:.1,rev:true,view:V(-.2,1.2,.8)});
+topProj('auto',centered([['MAKE · N8N',.52,800,CREAM],['AUTOMATISATION',.28,700,YEL]],CREAM),[.82,0],[1.28,0],.22,{view:V(.7,1.2,.6)});
+// nose: number and initials on top, driver name on both sides
+topProj('nose',(g,W,H)=>{let s=fit(g,'QO',W*.42,H*.95);g.fillStyle=CREAM;g.fillText('QO',W*.04,H*.5+s*.36);s=fit(g,'26',W*.44,H*.98);g.fillStyle=YEL;g.textAlign='right';g.fillText('26',W*.97,H*.5+s*.36)},[1.52,0],[2.12,0],.2,{view:V(.9,1.3,1.1)});
+const nameNose=(g,W,H)=>{const s=fit(g,'QUENTIN OUDIN',W,H*.72);g.fillStyle=CREAM;g.fillText('QUENTIN OUDIN',0,H*.66);g.fillStyle=YEL;g.fillRect(0,H*.84,W,H*.08)};
+for(const sd of[1,-1])sideProj('name',nameNose,sd,1.7,.56,2.35,.44,.06,{depth:.12,from:.5});
+sideProj('perso',tagName('FR · EN','VTT · TENNIS · MUSIQUE',CREAM,{stripe:false}),1,.6,.47,1.15,.47,.075,{depth:.12,from:.8});
+// yellow T-camera on the airbox
+{const Y=(g,W,H)=>{g.fillStyle=YEL;g.fillRect(0,0,W,H)};proj(null,Y,.13,.34,V(-.5,1.225,0),V(1,0,0),V(0,1,0),{depth:.035,minDot:.6});
+ for(const s of[1,-1])proj(null,Y,.34,.05,V(-.5+s*.06,1.215,0),V(0,0,-s),V(s,0,0),{depth:.04,minDot:.5})}
+
+// ---------- set ----------
+const floorT=(()=>{const cv=document.createElement('canvas');cv.width=cv.height=512;const g=cv.getContext('2d');const r=g.createRadialGradient(256,256,20,256,256,256);r.addColorStop(0,'#1b2a52');r.addColorStop(.55,'#0b1430');r.addColorStop(1,'#04070f');g.fillStyle=r;g.fillRect(0,0,512,512);const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;return t})();
+const ground=new THREE.Mesh(new THREE.CircleGeometry(14,96),new THREE.MeshStandardMaterial({map:floorT,roughness:.7,metalness:.2}));ground.rotation.x=-Math.PI/2;ground.position.y=-.002;ground.receiveShadow=true;scene.add(ground);
+const disc=new THREE.Mesh(new THREE.CylinderGeometry(3.4,3.45,.04,128),new THREE.MeshStandardMaterial({color:0x0a1024,roughness:.62,metalness:.25}));disc.receiveShadow=true;scene.add(disc);
+const ring=new THREE.Mesh(new THREE.TorusGeometry(3.42,.012,8,160),new THREE.MeshBasicMaterial({color:0xf2c230}));ring.rotation.x=Math.PI/2;ring.position.y=.021;scene.add(ring);
+const key=new THREE.SpotLight(0xfff4e0,0,14,.5,.9,1.2);key.position.set(0.6,7.5,1.2);key.target.position.set(0,.4,0);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.0004;key.shadow.radius=4;scene.add(key,key.target);
+const rimA=new THREE.DirectionalLight(0x8fb0ff,0);rimA.position.set(-6,3,-4);scene.add(rimA);
+const rimB=new THREE.DirectionalLight(0xfff0c8,0);rimB.position.set(6,2.5,5);scene.add(rimB);
+const KEY=38,RA=2.2,RB=1.3;
+
+// ---------- camera, focus ----------
+const HT=V(0,.5,0);let home=V(5.6,2.3,5.4),goal=null,goalT=null,sel=null,hover=null;
+function fitHome(){const a=camera.aspect,wide=a>1.2&&stage.clientWidth>900;const k=wide?1.35:Math.max(1.05,1.25/a);home=V(5.6,wide?2.3:3.1,5.4).multiplyScalar(k);HT.set(0,wide?.72:.5,0)}
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.clearViewOffset();camera.updateProjectionMatrix();fitHome()}
+new ResizeObserver(resize).observe(stage);resize();camera.position.copy(home);controls.target.copy(HT);
+function focusZone(id){
+ sel=id;window.showZone(id);
+ if(!id){goal=home.clone();goalT=HT.clone();controls.autoRotate=!reduce;return}
+ const d=decals.find(o=>o.userData.id===id);if(!d)return;
+ const c=d.userData.wc.clone(),n=(d.userData.view||d.userData.wn).clone().normalize();
+ const dist=Math.min(3.4,Math.max(1.45,d.userData.w*1.7+.75));
+ const dir=d.userData.view?n:n.clone().add(V(0,.35,0)).normalize();
+ goal=c.clone().add(dir.multiplyScalar(dist));goal.y=Math.max(goal.y,.3);goalT=c;controls.autoRotate=false;
+ if(reduce){camera.position.copy(goal);controls.target.copy(goalT);goal=null}
+}
+window.focusZone=focusZone;window.__decals=decals;
+window.__cam=(p,t)=>{goal=null;controls.autoRotate=false;camera.position.set(...p);controls.target.set(...t)};
+controls.addEventListener('start',()=>{goal=null});
+
+// picking
+const ray=new THREE.Raycaster(),ptr=new THREE.Vector2(),tip=document.getElementById('tip');let down=null;
+function pick(e){const r=renderer.domElement.getBoundingClientRect();ptr.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ptr,camera);const h=ray.intersectObjects(decals,false)[0];return h?h.object.userData.id:null}
+renderer.domElement.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const id=pick(e);hover=id;renderer.domElement.style.cursor=id?'pointer':'grab';
+ if(id){const s=window.SP.find(x=>x.id===id);tip.textContent=s.name;tip.style.display='block';tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px'}else tip.style.display='none'});
+renderer.domElement.addEventListener('pointerleave',()=>{hover=null;tip.style.display='none'});
+renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
+renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const id=pick(e);if(id)focusZone(id)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sel)focusZone(null)});
+
+// intro: five red lights, then lights out
+const lights=document.getElementById('lights');loadingEl.remove();window.__f1ok=true;
+let reveal=reduce?1:0,revealStart=null;
+if(reduce){lights.style.display='none'}else{const L=[...lights.children];L.forEach((l,i)=>setTimeout(()=>l.classList.add('on'),250+i*320));setTimeout(()=>{lights.classList.add('out');revealStart=performance.now()},250+5*320+500)}
+
+let visible=true;new IntersectionObserver(([e])=>{visible=e.isIntersecting},{threshold:0}).observe(stage);
+const clock=new THREE.Clock();
+renderer.setAnimationLoop(()=>{
+ const dt=clock.getDelta();if(!visible)return;
+ if(revealStart!==null&&reveal<1){reveal=Math.min(1,(performance.now()-revealStart)/1400)}
+ const k=reveal*reveal*(3-2*reveal);key.intensity=KEY*k;rimA.intensity=RA*k;rimB.intensity=RB*k;scene.environmentIntensity=.55*k+.03;
+ if(goal){camera.position.lerp(goal,1-Math.pow(.02,dt));controls.target.lerp(goalT,1-Math.pow(.02,dt));if(camera.position.distanceTo(goal)<.01)goal=null}
+ const t=performance.now()/1000;
+ for(const d of decals){const id=d.userData.id;d.material.emissiveIntensity=id===sel?.22+.12*Math.sin(t*3):id===hover?.3:0}
+ controls.update();renderer.render(scene,camera)});
+}
+</script>
+</body>
+</html>
