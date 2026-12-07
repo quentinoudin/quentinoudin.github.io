@@ -212,7 +212,7 @@ tr.lk{cursor:pointer}tr.lk:hover td{background:var(--card)}
 <footer class="band contact" id="contact"><div class="wrap">
   <h2>Je cherche une alternance en développement</h2>
   <p>Rythme d'une semaine à l'école et trois semaines en entreprise. Mobilité : toute la France. Je serai ravi de vous montrer le code de mes projets et mes choix techniques.</p>
-  <a class="mail" href="mailto:quentin.oudin.tech@gmail.com">quentin.oudin.tech@gmail.com</a>
+  <a class="mail" href="mailto:contact@quentinoudin.me">contact@quentinoudin.me</a>
   <div class="row">
     <button class="btn" id="copy" type="button">Copier l'adresse</button>
     <a class="btn" href="https://www.linkedin.com/in/quentinoudin">LinkedIn</a>
@@ -324,7 +324,7 @@ function showZone(id){const s=SP.find(x=>x.id===id);const c=$('card');
 window.showZone=showZone;
 const pick=id=>{window.focusZone?window.focusZone(id):showZone(id)};
 $('zones').addEventListener('click',e=>{const b=e.target.closest('.zbtn');if(b)pick(b.dataset.id)});
-$('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('quentin.oudin.tech@gmail.com');e.target.textContent='Adresse copiée'}catch{e.target.textContent='Copie impossible, sélectionnez l’adresse'}});
+$('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('contact@quentinoudin.me');e.target.textContent='Adresse copiée'}catch{e.target.textContent='Copie impossible, sélectionnez l’adresse'}});
 setTimeout(()=>{if(!window.__f1ok){$('loading').textContent='La vue 3D n’a pas pu se charger sur cet appareil. Les projets et le parcours restent consultables plus bas.';$('lights').style.display='none'}},45000);
 }
 </script>
